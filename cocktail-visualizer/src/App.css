@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;700&display=swap');
+
+:root {
+  --bg-color: #0f172a;
+  --text-color: #f8fafc;
+  --bar-default: #3b82f6;
+  --bar-comparing: #facc15;
+  --bar-swapping: #ef4444;
+  --bar-sorted: #22c55e;
+  --terminal-bg: #1e293b;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', sans-serif;
+}
+
+.app-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.header h1 span {
+  color: var(--bar-default);
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--bar-default);
+  color: white;
+}
+
+.btn-secondary {
+  background-color: #334155;
+  color: white;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 2rem;
+}
+
+/* --- ANIMACIONES Y BARRAS --- */
+.array-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 350px;
+  gap: 8px;
+  padding: 2rem;
+  background: var(--terminal-bg);
+  border-radius: 12px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+.bar-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar {
+  width: 35px;
+  border-radius: 6px 6px 0 0;
+  transition: height 0.3s ease-in-out, background-color 0.2s ease;
+}
+
+.bar-value {
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.bar-index {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+/* Colores de estado */
+.default { background-color: var(--bar-default); }
+.comparing { background-color: var(--bar-comparing); box-shadow: 0 0 15px var(--bar-comparing); }
+.swapping { background-color: var(--bar-swapping); box-shadow: 0 0 15px var(--bar-swapping); }
+.sorted { background-color: var(--bar-sorted); box-shadow: 0 0 10px var(--bar-sorted); }
+
+/* --- TERMINAL DE LOGS --- */
+.log-terminal {
+  background-color: #000;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #334155;
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-header {
+  background-color: #1e293b;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot.red { background-color: #ff5f56; }
+.dot.yellow { background-color: #ffbd2e; }
+.dot.green { background-color: #27c93f; }
+
+.terminal-body {
+  padding: 15px;
+  overflow-y: auto;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.85rem;
+  color: #10b981;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.log-time {
+  color: #64748b;
+  margin-right: 8px;
+}
+/* Reemplaza o añade esto a tu CSS existente */
+
+.control-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  background-color: #1e293b;
+  padding: 1.5rem;
+  border-radius: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 2rem;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #334155;
+}
+
+.sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+  min-width: 250px;
+}
+
+.sliders label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.sliders input[type="range"] {
+  margin-top: 5px;
+  accent-color: var(--bar-default);
+}
+
+.custom-input-form {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+  min-width: 250px;
+}
+
+.custom-input-form input {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #475569;
+  background-color: #0f172a;
+  color: white;
+  font-family: 'Fira Code', monospace;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-small {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  background-color: #475569;
+  color: white;
+}
+
+.btn-pause {
+  background-color: #f59e0b; /* Naranja para pausa */
+  color: #fff;
+}
+
+.btn-resume {
+  background-color: #10b981; /* Verde para reanudar */
+  color: #fff;
+}
+
+.bar-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 40px; /* Evita que las barras sean gigantes si hay pocos elementos */
+}
+
+/* Modificamos el contenedor de barras para que maneje elementos dinámicos */
+.array-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 350px;
+  gap: 4px; /* Brecha más pequeña para cuando haya 50 elementos */
+  padding: 2rem;
+  background: var(--terminal-bg);
+  border-radius: 12px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  box-sizing: border-box;
+}
+
+.bar {
+  border-radius: 4px 4px 0 0;
+  transition: height 0.2s ease-out, background-color 0.15s ease;
+}
